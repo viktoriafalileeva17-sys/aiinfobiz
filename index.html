@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Подборщик курсов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-style {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.07);
+        }
+        @keyframes progress-animation {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .progress-bar {
+            animation: progress-animation 3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-lg mx-auto">
+        <div id="main-container" class="card-style p-8 md:p-12 text-center transition-all duration-500">
+            
+            <div id="initial-view">
+                <h1 class="text-3xl md:text-4xl font-black text-slate-800 mb-4">AI-Карьерный консультант 🎓</h1>
+                <p class="text-slate-500 mb-8">Опишите свои цели, и AI подберет для вас идеальную IT-профессию за 60 секунд.</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label for="goal" class="font-semibold text-slate-700">Чего вы хотите достичь?</label>
+                        <textarea id="goal" class="w-full mt-1 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500" rows="4" placeholder="Например: 'Хочу работать удаленно, люблю анализировать данные и хочу высокую зарплату'"></textarea>
+                    </div>
+                </div>
+
+                <button id="cta-button" class="mt-8 w-full bg-indigo-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:bg-indigo-700 transform hover:-translate-y-1 transition-all">
+                    Подобрать профессию
+                </button>
+            </div>
+            
+            <div id="loading-view" class="hidden w-full">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">AI-консультант анализирует ваши цели...</h2>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mt-6">
+                   <div class="bg-indigo-500 h-2.5 rounded-full progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="form-view" class="hidden w-full">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Ваш карьерный трек почти готов!</h2>
+                <p class="text-slate-500 mb-6">Оставьте контакты, и наш AI-консультант пришлет вам персональную траекторию обучения с первыми бесплатными уроками.</p>
+                <div class="space-y-4">
+                     <input id="contact-name" type="text" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Ваше имя">
+                     <input id="contact-info" type="text" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Ваш Email или Telegram">
+                </div>
+                <button id="submit-button" class="mt-6 w-full bg-indigo-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:bg-indigo-700 transform hover:-translate-y-1">
+                    Получить карьерный план
+                </button>
+            </div>
+
+            <div id="success-view" class="hidden">
+                <h2 class="text-3xl font-bold text-green-600 mb-4">Спасибо! ✅</h2>
+                <p class="text-slate-500">AI-консультант уже готовит ваш план. Персональная траектория обучения будет отправлена в течение 5 минут.</p>
+            </div>
+
+        </div>
+    </div>
+<script>
+    document.getElementById('cta-button').addEventListener('click', () => {
+        document.getElementById('initial-view').classList.add('hidden');
+        document.getElementById('loading-view').classList.remove('hidden');
+        setTimeout(() => {
+            document.getElementById('loading-view').classList.add('hidden');
+            document.getElementById('form-view').classList.remove('hidden');
+        }, 3000);
+    });
+    document.getElementById('submit-button').addEventListener('click', () => {
+        document.getElementById('form-view').classList.add('hidden');
+        document.getElementById('success-view').classList.remove('hidden');
+    });
+</script>
+</body>
+</html>
